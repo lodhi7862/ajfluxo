@@ -1,291 +1,326 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  FaPhone, FaEnvelope, FaMapMarkerAlt, FaClock,
-  FaWhatsapp, FaPaperPlane, FaCheckCircle,
+  FaPhone,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaClock,
+  FaWhatsapp,
 } from 'react-icons/fa';
 
-const contactDetails = [
-  { icon: FaPhone,        label: 'Phone',          value: '+92-300-1234567',        sub: 'Call us directly',    href: 'tel:+923001234567',               color: '#1E90FF' },
-  { icon: FaWhatsapp,     label: 'WhatsApp',       value: '+92-300-1234567',        sub: 'Chat with us',        href: 'https://wa.me/923001234567',      color: '#25D366' },
-  { icon: FaEnvelope,     label: 'Email',          value: 'info@ajfluxo.com',       sub: 'We reply within 24h', href: 'mailto:info@ajfluxo.com',         color: '#FF9800' },
-  { icon: FaMapMarkerAlt, label: 'Address',        value: 'Industrial Area, Rawalpindi', sub: 'Punjab, Pakistan',    href: null,                              color: '#AB47BC' },
-  { icon: FaClock,        label: 'Business Hours', value: 'Mon – Fri: 9 AM – 6 PM',sub: 'Sat: 10 AM – 3 PM',   href: null,                              color: '#26C6DA' },
+// ---------------------------------------------------------------------------
+// Data
+// ---------------------------------------------------------------------------
+
+const primaryContacts = [
+  {
+    icon: FaPhone,
+    label: 'Primary Phone',
+    value: '+92-334-4903146',
+    sub: 'Call us directly',
+    href: 'tel:+923344903146',
+    action: 'Call now',
+    color: '#1E90FF',
+  },
+  {
+    icon: FaWhatsapp,
+    label: 'WhatsApp',
+    value: '+92-311-4100584',
+    sub: 'Chat with us instantly',
+    href: 'https://wa.me/923114100584',
+    action: 'Open chat',
+    color: '#25D366',
+  },
+  {
+    icon: FaEnvelope,
+    label: 'Email',
+    value: 'awaisjavaied05@gmail.com',
+    sub: 'We reply within 24 hours',
+    href: 'mailto:awaisjavaied05@gmail.com',
+    action: 'Send email',
+    color: '#FF9800',
+  },
 ];
 
-export default function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
+const secondaryContacts = [
+  {
+    icon: FaMapMarkerAlt,
+    label: 'Our Location',
+    value: 'Industrial Area, Rawalpindi',
+    sub: 'Punjab, Pakistan',
+    color: '#AB47BC',
+  },
+  {
+    icon: FaClock,
+    label: 'Business Hours',
+    value: 'Mon – Fri: 9 AM – 6 PM',
+    sub: 'Saturday: 10 AM – 3 PM',
+    color: '#26C6DA',
+  },
+];
 
-  const handleChange = (e) => setFormData((p) => ({ ...p, [e.target.name]: e.target.value }));
+// ---------------------------------------------------------------------------
+// Motion variants
+// ---------------------------------------------------------------------------
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      console.log('📬 AJ FLUXO Contact Form Submission:', formData);
-      setLoading(false);
-      setSubmitted(true);
-    }, 1400);
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 32 },
+  visible: (i) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.08,
+      duration: 0.55,
+      ease: [0.25, 0.46, 0.45, 0.94],
+    },
+  }),
+};
+
+// ---------------------------------------------------------------------------
+// Contact card
+// ---------------------------------------------------------------------------
+
+function ContactCard({ icon: Icon, label, value, sub, href, action, color, index }) {
+  const content = (
+    <>
+      {/* Soft corner glow, plain inline radial-gradient — no dependency on
+          any blur utility class */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          borderRadius: 18,
+          background: `radial-gradient(circle at 100% 0%, ${color}26 0%, transparent 55%)`,
+          pointerEvents: 'none',
+        }}
+      />
+
+      <div
+        style={{
+          position: 'relative',
+          width: 56,
+          height: 56,
+          borderRadius: 14,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: `${color}1F`,
+          border: `1px solid ${color}40`,
+          marginBottom: '1.5rem',
+        }}
+      >
+        <Icon style={{ color, fontSize: '1.4rem' }} />
+      </div>
+
+      <p
+        style={{
+          position: 'relative',
+          fontFamily: "'Outfit', sans-serif",
+          fontSize: '0.75rem',
+          fontWeight: 600,
+          textTransform: 'uppercase',
+          letterSpacing: '0.2em',
+          color: '#6B7280',
+          marginBottom: '0.6rem',
+        }}
+      >
+        {label}
+      </p>
+
+      <p
+        className="card-title"
+        style={{ position: 'relative', color: '#fff', marginBottom: '0.5rem' }}
+      >
+        {value}
+      </p>
+
+      <p className="card-body" style={{ position: 'relative' }}>
+        {sub}
+      </p>
+
+      {/* Spacer keeps action links pinned to the bottom so every card in a
+          row lines up evenly, even when text lengths differ */}
+      <div style={{ position: 'relative', flex: 1 }} />
+
+      {action && (
+        <span
+          style={{
+            position: 'relative',
+            marginTop: '1.5rem',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            fontSize: '0.9rem',
+            fontWeight: 600,
+            color,
+          }}
+        >
+          {action} <span aria-hidden="true">→</span>
+        </span>
+      )}
+    </>
+  );
+
+  const cardStyle = {
+    position: 'relative',
+    overflow: 'hidden',
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',
+    padding: '2.25rem',
+    textDecoration: 'none',
   };
 
+  return (
+    <motion.div
+      custom={index}
+      variants={cardVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.2 }}
+      style={{ height: '100%' }}
+    >
+      {href ? (
+        <a
+          href={href}
+          target={href.startsWith('http') ? '_blank' : undefined}
+          rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          className="glass-card"
+          style={cardStyle}
+        >
+          {content}
+        </a>
+      ) : (
+        <div className="glass-card" style={cardStyle}>
+          {content}
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Section
+// ---------------------------------------------------------------------------
+
+export default function Contact() {
   return (
     <section
       id="contact"
       className="section-padding relative overflow-hidden"
       style={{ background: 'linear-gradient(180deg, #0D1117 0%, #111827 100%)' }}
     >
-      {/* BG glow */}
+      {/* Background accents */}
       <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse at center, rgba(30,144,255,0.06) 0%, transparent 70%)' }}
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 900,
+          maxWidth: '150vw',
+          height: 600,
+          background: 'radial-gradient(ellipse at center, rgba(30,144,255,0.08) 0%, transparent 70%)',
+          pointerEvents: 'none',
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 0,
+          right: 0,
+          width: 500,
+          maxWidth: '80vw',
+          height: 400,
+          background: 'radial-gradient(ellipse at center, rgba(255,152,0,0.05) 0%, transparent 70%)',
+          pointerEvents: 'none',
+        }}
       />
 
+      {/* Same shared container class every other section on the site uses,
+          so this stays perfectly aligned with the nav, hero, and footer */}
       <div className="section-container relative">
-
-        {/* ── Header ── */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7 }}
-          className="mb-20" style={{ textAlign: 'center' }}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          style={{ marginBottom: '4rem', textAlign: 'center' }}
         >
-          <motion.span
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="text-blue-400 font-semibold text-sm tracking-widest uppercase mb-4 block"
-            style={{ fontFamily: "'Outfit', sans-serif" }}
+          <span
+            className="font-outfit"
+            style={{
+              display: 'block',
+              marginBottom: '1rem',
+              fontSize: '0.9rem',
+              fontWeight: 600,
+              textTransform: 'uppercase',
+              letterSpacing: '0.3em',
+              color: 'var(--electric-blue-light)',
+            }}
           >
             Get In Touch
-          </motion.span>
-          <h2 className="section-title text-white mb-4">
+          </span>
+          <h2 className="section-title" style={{ color: '#fff', marginBottom: '0' }}>
             Contact <span className="gradient-text">Us</span>
           </h2>
           <div className="divider" style={{ marginLeft: 'auto', marginRight: 'auto' }} />
-          <p className="section-subtitle mx-auto text-center">
-            Have a bulk order requirement or a technical query? Our team is ready to assist
-            you every step of the way.
+          <p className="section-subtitle">
+            Reach out through any channel that suits you best. Our team is ready to
+            assist with all your electrical procurement needs.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-12">
-
-          {/* ── Form — 3 cols ── */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.75, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="lg:col-span-3"
-          >
-            <div className="glass-card p-10">
-              {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ type: 'spring', stiffness: 200, damping: 16 }}
-                  className="flex flex-col items-center justify-center text-center py-16 gap-5"
-                >
-                  <motion.div
-                    animate={{ scale: [1, 1.15, 1] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="w-24 h-24 rounded-full bg-green-500/15 border border-green-400/25 flex items-center justify-center"
-                  >
-                    <FaCheckCircle className="text-green-400 text-4xl" />
-                  </motion.div>
-                  <h3 className="text-white font-bold text-2xl" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                    Message Sent!
-                  </h3>
-                  <p className="text-gray-400 max-w-sm text-base leading-relaxed">
-                    Thank you for reaching out. Our team will get back to you within 24 hours.
-                  </p>
-                  <motion.button
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={() => { setSubmitted(false); setFormData({ name: '', email: '', phone: '', subject: '', message: '' }); }}
-                    className="btn-outline mt-4 text-sm px-8 py-3"
-                  >
-                    Send Another Message
-                  </motion.button>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit}>
-                  <h3 className="text-white font-bold text-2xl mb-8" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                    Send Us a Message
-                  </h3>
-
-                  <div className="grid sm:grid-cols-2 gap-6 mb-6">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.15 }}
-                      className="form-group"
-                    >
-                      <label className="form-label" htmlFor="contact-name">Full Name *</label>
-                      <input
-                        id="contact-name" name="name" type="text"
-                        className="form-input" placeholder="Your full name"
-                        value={formData.name} onChange={handleChange} required
-                      />
-                    </motion.div>
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.22 }}
-                      className="form-group"
-                    >
-                      <label className="form-label" htmlFor="contact-phone">Phone Number</label>
-                      <input
-                        id="contact-phone" name="phone" type="tel"
-                        className="form-input" placeholder="+92-300-0000000"
-                        value={formData.phone} onChange={handleChange}
-                      />
-                    </motion.div>
-                  </div>
-
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.29 }}
-                    className="form-group mb-6"
-                  >
-                    <label className="form-label" htmlFor="contact-email">Email Address *</label>
-                    <input
-                      id="contact-email" name="email" type="email"
-                      className="form-input" placeholder="your@email.com"
-                      value={formData.email} onChange={handleChange} required
-                    />
-                  </motion.div>
-
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.36 }}
-                    className="form-group mb-6"
-                  >
-                    <label className="form-label" htmlFor="contact-subject">Subject</label>
-                    <input
-                      id="contact-subject" name="subject" type="text"
-                      className="form-input" placeholder="e.g. Bulk order inquiry, Product availability"
-                      value={formData.subject} onChange={handleChange}
-                    />
-                  </motion.div>
-
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.43 }}
-                    className="form-group mb-8"
-                  >
-                    <label className="form-label" htmlFor="contact-message">Message *</label>
-                    <textarea
-                      id="contact-message" name="message"
-                      className="form-input form-textarea"
-                      placeholder="Describe your requirement, quantities, and any specific product details..."
-                      value={formData.message} onChange={handleChange} required
-                    />
-                  </motion.div>
-
-                  <motion.button
-                    type="submit"
-                    whileHover={{ scale: 1.03, y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    disabled={loading}
-                    className="btn-primary w-full justify-center py-4 text-base"
-                  >
-                    {loading ? (
-                      <span className="flex items-center gap-3">
-                        <svg className="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                        </svg>
-                        <span>Sending your message...</span>
-                      </span>
-                    ) : (
-                      <span className="flex items-center gap-3">
-                        <FaPaperPlane />
-                        Send Message
-                      </span>
-                    )}
-                  </motion.button>
-                </form>
-              )}
-            </div>
-          </motion.div>
-
-          {/* ── Contact Details — 2 cols ── */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.75, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="lg:col-span-2 flex flex-col"
-          >
-            <h3 className="text-white font-bold text-2xl mb-4" style={{ fontFamily: "'Outfit', sans-serif" }}>
-              Contact Information
-            </h3>
-            <p className="text-gray-400 mb-8 text-base" style={{ lineHeight: '1.7' }}>
-              Reach out through any channel that suits you best. Our team is ready to assist
-              with all your electrical procurement needs.
-            </p>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              {contactDetails.map(({ icon: Icon, label, value, sub, href, color }, i) => (
-                <motion.div
-                  key={label}
-                  initial={{ opacity: 0, x: 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 + i * 0.1, duration: 0.55 }}
-                  whileHover={{ x: 6, scale: 1.02 }}
-                >
-                  {href ? (
-                    <a
-                      href={href}
-                      target={href.startsWith('http') ? '_blank' : undefined}
-                      rel="noopener noreferrer"
-                      className="flex items-start gap-5 p-5 rounded-2xl border border-white/5 bg-white/3 hover:border-blue-500/30 hover:bg-blue-500/5 transition-all duration-300 group"
-                    >
-                      <div
-                        className="w-12 h-12 min-w-12 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
-                        style={{ background: `${color}1A` }}
-                      >
-                        <Icon style={{ color }} className="text-lg group-hover:scale-110 transition-transform" />
-                      </div>
-                      <div>
-                        <p className="text-gray-500 text-xs uppercase tracking-widest mb-1.5 font-semibold">
-                          {label}
-                        </p>
-                        <p className="text-white font-semibold text-base mb-0.5">{value}</p>
-                        <p className="text-gray-500 text-sm">{sub}</p>
-                      </div>
-                    </a>
-                  ) : (
-                    <div className="flex items-start gap-5 p-5 rounded-2xl border border-white/5 bg-white/3">
-                      <div className="w-12 h-12 min-w-12 rounded-xl flex items-center justify-center" style={{ background: `${color}1A` }}>
-                        <Icon style={{ color }} className="text-lg" />
-                      </div>
-                      <div>
-                        <p className="text-gray-500 text-xs uppercase tracking-widest mb-1.5 font-semibold">{label}</p>
-                        <p className="text-white font-semibold text-base mb-0.5">{value}</p>
-                        <p className="text-gray-500 text-sm">{sub}</p>
-                      </div>
-                    </div>
-                  )}
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+        {/* Primary contacts */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {primaryContacts.map((item, i) => (
+            <ContactCard key={item.label} {...item} index={i} />
+          ))}
         </div>
+
+        {/* Secondary contacts — own row, generous top margin */}
+        <div className="grid sm:grid-cols-2 gap-6 lg:gap-8" style={{ marginTop: '1.75rem' }}>
+          {secondaryContacts.map((item, i) => (
+            <ContactCard key={item.label} {...item} index={i + 3} />
+          ))}
+        </div>
+
+        {/* CTAs */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ delay: 0.3, duration: 0.6 }}
+          style={{
+            marginTop: '3.5rem',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '1rem',
+          }}
+        >
+          <a href="tel:+923344903146" className="btn-primary">
+            <FaPhone />
+            Call Primary Line
+          </a>
+          <a
+            href="https://wa.me/923114100584"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-outline"
+            style={{ borderColor: 'rgba(37, 211, 102, 0.4)', color: '#25D366' }}
+          >
+            <FaWhatsapp />
+            WhatsApp Us
+          </a>
+        </motion.div>
       </div>
     </section>
   );

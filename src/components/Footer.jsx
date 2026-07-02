@@ -164,10 +164,10 @@ export default function Footer() {
                 </div>
                 <div>
                   <p style={{ color: 'var(--mid-gray)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>Phone / WhatsApp</p>
-                  <a href="tel:+923001234567" style={{ color: 'var(--white)', fontSize: '14px', textDecoration: 'none', transition: 'color 0.2s' }}
+                  <a href="tel:+92-334-4903146" style={{ color: 'var(--white)', fontSize: '14px', textDecoration: 'none', transition: 'color 0.2s' }}
                      onMouseEnter={(e) => e.target.style.color = 'var(--electric-blue)'}
                      onMouseLeave={(e) => e.target.style.color = 'var(--white)'}>
-                    +92-300-1234567
+                    +92-334-4903146
                   </a>
                 </div>
               </div>
@@ -188,10 +188,10 @@ export default function Footer() {
                 </div>
                 <div>
                   <p style={{ color: 'var(--mid-gray)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>Email Address</p>
-                  <a href="mailto:info@ajfluxo.com" style={{ color: 'var(--white)', fontSize: '14px', textDecoration: 'none', transition: 'color 0.2s', wordBreak: 'break-all' }}
+                  <a href="mailto:awaisjavaied05@gmail.com" style={{ color: 'var(--white)', fontSize: '14px', textDecoration: 'none', transition: 'color 0.2s', wordBreak: 'break-all' }}
                      onMouseEnter={(e) => e.target.style.color = 'var(--electric-blue)'}
                      onMouseLeave={(e) => e.target.style.color = 'var(--white)'}>
-                    info@ajfluxo.com
+                    awaisjavaied05@gmail.com
                   </a>
                 </div>
               </div>

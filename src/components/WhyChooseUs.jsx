@@ -203,12 +203,12 @@ export default function WhyChooseUs() {
                 </button>
               </motion.a>
               <motion.a
-                href="tel:+923001234567"
+                href="tel:+92-334-4903146"
                 whileHover={{ scale: 1.05, y: -3 }}
                 whileTap={{ scale: 0.97 }}
               >
                 <button className="btn-outline px-10 py-4">
-                  Call: +92-300-1234567
+                  Call: +92-334-4903146
                 </button>
               </motion.a>
             </div>
