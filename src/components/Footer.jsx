@@ -40,9 +40,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2.5 mb-5">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-400 flex items-center justify-center shadow-lg">
-                <FaBolt className="text-white text-lg" />
-              </div>
+              <img src="/logo.png" alt="AJ FLUXO" className="w-20 h-20 rounded-xl object-cover shadow-lg" />
               <div>
                 <div className="font-bold text-xl text-white" style={{ fontFamily: "'Outfit', sans-serif" }}>
                   AJ <span className="gradient-text">FLUXO</span>

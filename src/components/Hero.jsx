@@ -119,7 +119,7 @@ export default function Hero() {
         <motion.div variants={container} initial="hidden" animate="show">
 
           {/* Eyebrow badge */}
-          <motion.div variants={fadeUp} className="flex justify-center mb-8">
+          <motion.div variants={fadeUp} className="flex justify-center mb-12">
             <motion.span
               whileHover={{ scale: 1.05 }}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-white/5 border border-blue-400/30 text-blue-300 backdrop-blur-sm"
@@ -133,13 +133,13 @@ export default function Hero() {
           {/* Main title */}
           <motion.h1
             variants={fadeUp}
-            className="text-white mb-6"
+            className="text-white mb-10"
             style={{
               fontFamily: "'Outfit', sans-serif",
               fontWeight: 900,
               fontSize: 'clamp(3.5rem, 9vw, 7rem)',
               letterSpacing: '-0.04em',
-              lineHeight: 1,
+              lineHeight: 1.06,
             }}
           >
             AJ{' '}
@@ -149,7 +149,7 @@ export default function Hero() {
           {/* Tagline — word by word */}
           <motion.div
             variants={container}
-            className="flex flex-wrap justify-center gap-x-3 gap-y-1 mb-10"
+            className="flex flex-wrap justify-center gap-x-3 gap-y-3 mb-12"
             style={{ perspective: 800 }}
           >
             {taglineWords.map((word, i) => (
@@ -172,7 +172,7 @@ export default function Hero() {
           </motion.div>
 
           {/* CTA buttons */}
-          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-5 justify-center mb-14">
+          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
             <Link to="products" smooth offset={-70} duration={700}>
               <motion.button
                 whileHover={{ scale: 1.04, y: -3 }}
@@ -223,7 +223,7 @@ export default function Hero() {
           transition={{ delay: 2.2 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
-          <span className="text-gray-400 text-xs tracking-widest uppercase font-medium">Scroll</span>
+          {/* <span className="text-gray-400 text-xs tracking-widest uppercase font-medium">Scroll</span> */}
           <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}

@@ -31,12 +31,10 @@ export default function Navbar() {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
-              className="flex items-center gap-2.5 cursor-pointer"
+              className="flex items-center gap-0.5 cursor-pointer"
             >
               <div className="relative">
-                <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-blue-400 flex items-center justify-center shadow-lg">
-                  <FaBolt className="text-white text-lg" />
-                </div>
+                <img src="/logo.png" alt="AJ FLUXO" className="w-20 h-20 rounded-lg object-cover shadow-lg" />
                 <div className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-amber-400 rounded-full animate-ping-slow" />
               </div>
               <Link to="hero" smooth offset={0} duration={500} className="flex flex-col leading-none">
@@ -125,8 +123,8 @@ export default function Navbar() {
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
               className="mobile-menu md:hidden"
             >
-              <div className="flex items-center gap-2 mb-6 pb-6 border-b border-white/10">
-                <FaBolt className="text-blue-400 text-lg" />
+              <div className="flex items-center gap-1 mb-6 pb-6 border-b border-white/10">
+                <img src="/logo.png" alt="AJ FLUXO" className="w-10 h-10 object-contain" />
                 <span className="font-outfit font-bold text-lg text-white" style={{ fontFamily: "'Outfit', sans-serif" }}>
                   AJ FLUXO
                 </span>
