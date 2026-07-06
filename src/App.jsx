@@ -1,6 +1,7 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
+import CEOSection from './components/CEOSection';
 import ProductCategories from './components/ProductCategories';
 import WhyChooseUs from './components/WhyChooseUs';
 import Gallery from './components/Gallery';
@@ -14,6 +15,7 @@ function App() {
       <main>
         <Hero />
         <About />
+        <CEOSection />
         <ProductCategories />
         <WhyChooseUs />
         <Gallery />

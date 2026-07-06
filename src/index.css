@@ -162,6 +162,48 @@ body {
 .animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
 .animate-spin-slow  { animation: rotate-slow 12s linear infinite; }
 
+.animate-float-up {
+  animation: float-slow 4.2s ease-in-out infinite;
+}
+
+.ceo-photo-card {
+  background: linear-gradient(180deg, rgba(14, 33, 75, 0.95), rgba(6, 16, 39, 0.98));
+  border: 1px solid rgba(30, 144, 255, 0.18);
+  box-shadow: 0 24px 72px rgba(30, 144, 255, 0.12);
+  max-width: 420px;
+}
+
+.ceo-card-content {
+  background: linear-gradient(180deg, rgba(7, 11, 21, 0.95), rgba(15, 23, 42, 0.9));
+}
+
+.ceo-quote-wrapper {
+  position: relative;
+}
+
+.ceo-quote-wrapper::before {
+  content: '“';
+  position: absolute;
+  top: -18px;
+  left: -8px;
+  font-size: 5rem;
+  color: rgba(56, 189, 248, 0.15);
+  font-family: 'Times New Roman', serif;
+}
+
+.ceo-quote-text {
+  margin-left: 1rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+}
+
+@media (max-width: 1024px) {
+  .section-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
 /* ─── Buttons ───────────────────────────────────────────── */
 .btn-primary {
   display: inline-flex;
