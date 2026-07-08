@@ -108,7 +108,7 @@ export default function CEOSection() {
                     className="text-white text-lg sm:text-xl font-semibold"
                     style={{ fontFamily: "'Outfit', sans-serif", letterSpacing: '-0.005em' }}
                   >
-                    Ahmed Javed
+                    Awais Javed
                   </p>
                   <p className="text-gray-400 text-sm" style={{ letterSpacing: '0.01em', marginTop: '0.25rem' }}>
                     Founder &amp; CEO, AJ FLUXO
