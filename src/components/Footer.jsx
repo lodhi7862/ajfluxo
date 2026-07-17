@@ -211,7 +211,7 @@ export default function Footer() {
                 <div>
                   <p style={{ color: 'var(--mid-gray)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>Address</p>
                   <p style={{ color: 'var(--white)', fontSize: '14px', margin: 0, lineHeight: '1.4' }}>
-                    Industrial Area, Rawalpindi,<br />Punjab, Pakistan
+                    Shop No.23 Plaza No 12 College Road Rawalpindi
                   </p>
                 </div>
               </div>

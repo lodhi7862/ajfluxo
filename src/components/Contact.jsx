@@ -45,7 +45,7 @@ const secondaryContacts = [
   {
     icon: FaMapMarkerAlt,
     label: 'Our Location',
-    value: 'Industrial Area, Rawalpindi',
+    value: 'Shop No.23 Plaza No 12 College Road Rawalpindi',
     sub: 'Punjab, Pakistan',
     color: '#AB47BC',
   },
